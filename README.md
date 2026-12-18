@@ -11,13 +11,14 @@ Verify incoming payments automatically via **Gmail IMAP (Inbox + Spam)** or **An
 
 ---
 
-## Features
+## Why It's Smart & Unique
 
-- **Session-Based Orders (`5m` Expiry):** Every checkout creates a unique `FAM_XXXXXXXX` session with automatic expiry.
-- **Anti-Mismatch Protection:** Matches by `FAM_XXXXXXXX` note (`tn`) first, with automatic unique-paise (`+.01`) fallback for concurrent same-amount orders.
-- **Late Payment Recovery:** If a user accidentally pays on a recently expired session, it still recovers and marks it `PAID`.
+- **Unique Session ID (`FAM_XXXXXXXX`) Per Payment:** Every checkout generates a dedicated `FAM_XXXXXXXX` session ID embedded in the UPI `tn` note, with automatic `5m` expiry.
+- **Anti-Mismatch Protection:** Matches by `FAM_XXXXXXXX` session ID first, with automatic unique-paise (`+.01`) fallback if two users pay the exact same amount concurrently.
+- **Checks BOTH `INBOX` & `[Gmail]/Spam`:** Polls **both** your Gmail `INBOX` and `[Gmail]/Spam` folders every few seconds — so even if payment alerts land in Spam, nothing is ever missed.
+- **Late Payment Recovery:** If someone accidentally pays on a recently expired session, it still recovers and marks it `PAID`.
 - **Dual Verification:**
-  1. **Gmail IMAP Poller** — Polls `INBOX` and `[Gmail]/Spam` every few seconds using a Google App Password.
+  1. **Gmail IMAP Poller** — Polls `INBOX` + `[Gmail]/Spam` using a Google App Password.
   2. **Android Webhook** — Instant `POST` from MacroDroid / Tasker when a FamApp notification arrives.
 - **AI Fallback Parser:** Uses `freemodel.in` (`claude-haiku-5.5` -> `gpt-6-luna` -> `glm-5.3-flash`) only when regex fails on unusual message formats.
 - **Instant Cancel:** `POST /api/orders/:orderId/cancel` permanently cancels a session.
